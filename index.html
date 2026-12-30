@@ -106,7 +106,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 2px;bord
 .moods i{display:block;width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid var(--moss);transition:transform .2s}
 .moods button.on i{transform:scale(1.08) rotate(-6deg)}
 .moods svg{display:block;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-#sport{width:100%;padding:15px}#sport.on{background:var(--milk)}
+#sport{width:100%}#sport.on{background:var(--milk)}
 .gl{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .gl i{width:16px;height:16px;border-radius:50%;border:3px solid var(--moss);background:var(--milk);flex:none;margin-top:3px}
 .gl.done{color:var(--mute);text-decoration:line-through}.gl.done i{background:var(--moss)}
@@ -164,13 +164,62 @@ body.glass .card{background:color-mix(in srgb,var(--milk) 64%,transparent);-webk
 body.glass #home .card:first-child,body.glass #food .card:first-child,body.glass #sleep .card:first-child{background:color-mix(in srgb,var(--leaf) 64%,transparent)}
 #glass>path:not([stroke="#fff"]){stroke:var(--moss)}
 body{background:var(--pink) var(--pattern)}
+
+/* календарь событий */
+.day.ev:after{content:"";position:absolute;bottom:3px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.ev-row{display:flex;gap:8px;align-items:center;background:var(--blush);border-radius:18px;padding:10px 12px;margin-top:8px}
+.ev-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}.ev-row small{display:block;color:var(--mute);font-weight:500}
+.ev-row button{flex:none;padding:6px 10px;font-size:13px;box-shadow:none}
+.switch{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;margin-top:14px}.switch input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rose)}
+details{margin-top:12px;font-size:13px;color:var(--mute)}summary{font-weight:800;cursor:pointer}details p{margin-top:8px;line-height:1.55}
+/* дневник */
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dhead h2{margin:0}
+#book{flex:none;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center}
+#book svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#note{position:relative;margin:14px 0 0 12px;min-height:190px;border:3px solid var(--moss);border-radius:8px 24px 24px 8px;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1);box-shadow:5px 6px 0 color-mix(in srgb,var(--moss) 45%,transparent)}
+#note:active{transform:scale(.97) rotate(-.6deg)}
+#note:before{content:"";position:absolute;left:-11px;top:14px;bottom:14px;width:18px;background:repeating-linear-gradient(to bottom,transparent 0 7px,var(--moss) 7px 13px,transparent 13px 24px);border-radius:9px}
+#note.closed{background:var(--leaf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+#note.closed:after{content:"";position:absolute;top:-3px;bottom:-3px;right:26px;width:12px;background:var(--rose);border-radius:3px}
+#note.closed b{font:700 18px/1.3 var(--display);background:var(--milk);border:3px solid var(--moss);border-radius:var(--hand);padding:12px 16px;margin-right:14px}
+#note.filled{padding:12px 16px 18px 22px;background:#fffefa repeating-linear-gradient(to bottom,transparent 0 27px,#9fc3e05c 27px 28px)}
+#note.landed{animation:landed .7s cubic-bezier(.2,1.2,.4,1)}@keyframes landed{from{transform:scale(1.18) rotate(2deg);opacity:.3}}
+.entry{white-space:pre-wrap;overflow-wrap:anywhere;line-height:28px;font-weight:700}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800;margin-bottom:8px}
+.meta i{width:30px;height:30px;border-radius:50%;border:2px solid var(--moss);background:var(--c)}.meta svg{display:block;width:100%;height:100%;fill:none;stroke:#2f4420;stroke-width:2.6;stroke-linecap:round}
+.meta em{font-style:normal;background:var(--leaf);border-radius:99px;padding:3px 10px}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px;margin-top:16px}
+.pic{position:relative;width:calc(50% - 8px);max-width:180px;background:#fff;padding:7px 7px 16px;box-shadow:0 5px 12px #0003;transform:rotate(-3deg)}
+.pic:nth-child(even){transform:rotate(3deg)}
+.pic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.pic:before{content:"";position:absolute;top:-10px;left:50%;width:64px;height:21px;margin-left:-32px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,var(--rose) 0 6px,var(--blush) 6px 12px);opacity:.75}
+.pic:nth-child(even):before{width:19px;height:19px;margin-left:-9px;top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 12%,var(--rose) 28%);opacity:1;box-shadow:2px 4px 4px #0004}
+.pic button{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;padding:0;font-size:18px;box-shadow:none}
+.sheet{position:fixed;inset:0;z-index:8;overflow:auto;background:#1c1c2866;padding:calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));display:none}
+.sheet.on{display:block}
+.sheet>div{max-width:520px;margin:auto;background:var(--milk);border:3px solid var(--moss);border-radius:var(--hand);padding:20px 16px;transform-origin:50% 30%;animation:open .55s cubic-bezier(.2,1,.3,1)}
+@keyframes open{from{transform:perspective(900px) rotateY(-65deg) scale(.6);opacity:0}}
+.sheet textarea{font:700 16px/28px var(--body);width:100%;min-height:172px;border:3px solid var(--leaf);border-radius:18px;padding:8px 12px;color:var(--ink);resize:vertical;background:#fffefa repeating-linear-gradient(to bottom,transparent 0 27px,#9fc3e05c 27px 28px);background-attachment:local;margin-top:14px}
+.filebtn{display:block;text-align:center;border:3px dashed var(--moss);border-radius:18px;padding:14px;margin-top:12px;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer}
+.past{margin-top:18px;padding-top:14px;border-top:3px dotted var(--leaf)}
 </style></head><body>
 <header><div id="hero"><svg id="scene" viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice" aria-label="Живая картинка"></svg><svg id="arch" viewBox="0 0 360 132" role="heading" aria-level="1"><path id="arc" d="M10 122Q180 -22 350 122" fill="none"/><text text-anchor="middle"><textPath id="hi" href="#arc" startOffset="50%"></textPath></text></svg><img id="ava" src="icon-180.png" alt="Аватар"><div id="date"></div></div><div id="tip" hidden></div></header>
 <main>
 
 <section class="page" id="home">
-<div class="card"><h2>Как настроение?</h2><div class="moods" id="moods"></div></div>
-<div class="card"><h2>Была тренировка?</h2><button id="sport"></button></div>
+<div class="card"><div class="nav"><button class="s" id="eprev" aria-label="Прошлый месяц">‹</button><h2 id="emon" style="margin:0"></h2><button class="s" id="enext" aria-label="Следующий месяц">›</button></div>
+<div class="cal" id="ecal"></div><h3 id="eday"></h3><div id="elist"></div>
+<form id="eform"><label for="etitle">Событие</label><input id="etitle" maxlength="120" placeholder="Например, художка">
+<div class="row"><div><label for="edate">Дата</label><input id="edate" type="date"></div><div><label for="etime">Время</label><input id="etime" type="time"></div></div>
+<div class="row"><button class="p" id="eadd">Добавить событие</button></div></form>
+<label class="switch"><input type="checkbox" id="csync">Отправлять в календарь iPhone</label>
+<div class="row"><button class="s" type="button" id="cget">1. Получить</button><button class="s" type="button" id="cput">2. Вставить</button></div>
+<details><summary>Как связать с календарями Apple и Google</summary>
+<p><b>Google:</b> Настройки iPhone → Приложения → Календарь → Учётные записи → добавь Google и включи «Календари».</p>
+<p><b>Команда «Событие сайта»</b> (добавляет, переносит, удаляет):<br>1. «Разделить текст» (Входные данные команды), разделитель свой: |<br>2. Четыре раза «Получить объект из списка»: 1-й, 2-й, 3-й, 4-й.<br>3. «Если» 1-й объект не равен «-»: «Найти события календаря», где название = 2-й объект и дата начала = 1-й объект, затем «Удалить события».<br>4. «Если» 3-й объект не равен «-»: «Добавить новое событие», название 4-й объект, начало 3-й объект, оповещение за 30 минут.<br>После этого включи галочку «Отправлять в календарь iPhone».</p>
+<p><b>Команда «События для сайта»:</b><br>1. «Найти события календаря»: дата начала в следующие 60 дней.<br>2. «Повторить для каждого»: «Форматировать дату» (начало, свой формат yyyy-MM-dd HH:mm), затем «Текст»: дата|название.<br>3. После повтора: «Объединить текст» новыми строками и «Скопировать в буфер обмена».</p></details></div>
+<div class="card"><div class="dhead"><h2>Мой дневник</h2><button class="s" id="book" aria-label="Все записи"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zv14"/></svg></button></div>
+<div id="note" role="button" tabindex="0" aria-label="Открыть дневник"></div></div>
 <div id="goals"></div></section>
 
 <section class="page" id="food">
@@ -266,6 +315,12 @@ body{background:var(--pink) var(--pattern)}
 <div class="card"><h2>Мои данные</h2><p class="small">Всё хранится только на этом телефоне. Делай копию хотя бы раз в месяц.</p>
 <div class="row"><button id="exp">Экспорт</button><button class="s" id="impb">Импорт</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div></section>
 </main>
+<div class="sheet" id="diary" role="dialog" aria-modal="true" aria-labelledby="dtitle"><div><h2 id="dtitle"></h2>
+<div class="moods" id="moods"></div><div class="row"><button type="button" id="sport"></button></div>
+<textarea id="dtext" placeholder="Что сегодня было?" aria-label="Что сегодня было" maxlength="5000"></textarea>
+<label class="filebtn">Добавить фото<input type="file" id="dfile" accept="image/*" multiple hidden></label><div id="dpics"></div>
+<div class="row"><button class="p" id="dsave">Сохранить</button><button class="s" id="dcancel">Отмена</button></div></div></div>
+<div class="sheet" id="books" role="dialog" aria-modal="true" aria-label="Все записи"><div><h2>Мои записи</h2><div id="blist"></div><div class="row"><button class="p" id="bclose">Закрыть</button></div></div></div>
 <div id="editor" role="dialog" aria-modal="true" aria-label="Изменить день"><div><h2>Изменить день</h2><label for="ed">Дата</label><input id="ed" type="date">
 <div class="row"><div><label for="ew">Вода, мл</label><input id="ew" type="number" inputmode="numeric"></div><div><label for="ek">Калории</label><input id="ek" type="number" inputmode="numeric"></div></div>
 <div class="checks"><button class="chk" data-e="sweet">Сладкое</button><button class="chk" data-e="flour">Мучное</button><button class="chk" data-e="snack">Перекус</button><button class="chk" data-e="sport">Тренировка</button></div>
@@ -277,7 +332,7 @@ body{background:var(--pink) var(--pattern)}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='zdorovie.v1';
-const DEF={name:'Дарк',ava:'',age:'',height:165,weight:60,act:1.375,goalK:1900,goalW:2000,goalV:'',step:250,days:{},meas:{},sleep:{},periods:[],sex:{},theme:{},goals:{},cycles:5,clen:28,plen:5,alarm:null};
+const DEF={name:'Дарк',ava:'',age:'',height:165,weight:60,act:1.375,goalK:1900,goalW:2000,goalV:'',step:250,days:{},meas:{},sleep:{},periods:[],sex:{},events:[],calSync:false,theme:{},goals:{},cycles:5,clen:28,plen:5,alarm:null};
 let S=load();
 function load(){try{return Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return structuredClone(DEF)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не получилось сохранить: мало места')}queueMicrotask(()=>drawScene())}
@@ -399,10 +454,8 @@ const f=mk('form','row'),inp=mk('input','',{type:'text',placeholder:'Новая 
 f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;list.push({t:v,done:false});save();goals()};
 f.append(inp,btn);card.append(f);card.dataset.p=p;return card}))}
 const face=n=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 16v1M27 16v1" stroke-width="4.5"/><path d="${{5:'M12 23Q20 36 28 23Z',4:'M13 25Q20 31 27 25',3:'M15 27H25',2:'M14 29Q17 25 20 27T26 27',1:'M13 30Q20 22 27 30'}[n]}"/></svg>`;
-function marks(){const d=day();$('#moods').innerHTML=MOODS.map(m=>`<button data-m="${m[0]}" class="${d.mood===m[0]?'on':''}" style="--c:${m[2]}" aria-pressed="${d.mood===m[0]}"><i>${face(m[0])}</i>${m[1]}</button>`).join('');
-$$('[data-m]').forEach(b=>b.onclick=()=>{const d=day(),v=+b.dataset.m;d.mood=d.mood===v?0:v;save();marks();if(d.mood)$(`[data-m="${v}"] i`).classList.add('bounce')});
-$('#sport').textContent=d.sport?'Отменить тренировку':'Была тренировка';$('#sport').classList.toggle('on',!!d.sport);$('#sport').setAttribute('aria-pressed',!!d.sport)}
-$('#sport').onclick=()=>{const d=day();d.sport=!d.sport;save();marks();tips();const b=$('#sport');b.classList.remove('bounce');void b.offsetWidth;if(d.sport)b.classList.add('bounce')};
+$('#em').innerHTML='<option value="">Не отмечено</option>'+MOODS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
+
 function showGoals(){$('#goals').replaceChildren(...PERIODS.map(([p,title])=>{const list=(S.goals[p]||[]).filter(g=>g.t.trim()),card=mk('div','card');
 card.append(mk('h2','',{textContent:title}),mk('p','small',{textContent:periodName(p)}));
 if(!list.length)card.append(mk('p','small',{textContent:'Пока пусто. Добавь цели в настройках.'}));
@@ -423,8 +476,85 @@ else if(ph==='f')t='Фолликулярная фаза: силы растут, 
 else if(ph==='l')t='Лютеиновая фаза: сил средне, подойдёт спокойная тренировка.';
 else t=h===null?'Отметь месячные и сон, и я подскажу, как провести день.':'Ты выспалась, хороший день, чтобы подвигаться.';
 $('#tip').textContent=t}
-function home(){marks();showGoals()}
-$('#em').innerHTML='<option value="">Не отмечено</option>'+MOODS.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
+/* фото хранятся отдельно: в памяти сайта им тесно */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('zdorovie-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+idb.catch(()=>{});
+const tx=async(mode,fn)=>{const db=await idb;return new Promise((ok,no)=>{const t=db.transaction('p',mode),r=fn(t.objectStore('p'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)})};
+const getPhoto=id=>tx('readonly',s=>s.get(id)),putPhoto=(id,v)=>tx('readwrite',s=>s.put(v,id)),delPhoto=id=>tx('readwrite',s=>s.delete(id));
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};img.onerror=no;img.src=u})}
+function pics(list,onRemove){const box=mk('div','pics');for(const p of list){const f=mk('div','pic'),img=mk('img','',{alt:'Фото дня'});f.append(img);
+if(p.url)img.src=p.url;else getPhoto(p.id).then(v=>{if(v)img.src=v}).catch(()=>{});
+if(onRemove){const x=mk('button','s',{type:'button',textContent:'×'});x.setAttribute('aria-label','Убрать фото');x.onclick=()=>onRemove(p);f.append(x)}box.append(f)}return box}
+/* дневник */
+const hasEntry=d=>!!(d&&(d.note||d.photos?.length||d.mood||d.sport));
+function entryView(d){const w=document.createDocumentFragment(),meta=mk('div','meta'),m=MOODS.find(x=>x[0]===d.mood);
+if(m){const i=mk('i','',{innerHTML:face(m[0])});i.style.setProperty('--c',m[2]);meta.append(i,mk('span','',{textContent:m[1]}))}
+if(d.sport)meta.append(mk('em','',{textContent:'была тренировка'}));
+if(meta.children.length)w.append(meta);
+if(d.note)w.append(mk('div','entry',{textContent:d.note}));
+if(d.photos?.length)w.append(pics(d.photos.map(id=>({id}))));return w}
+function showNote(){const d=S.days[today()],n=$('#note');n.replaceChildren();
+if(hasEntry(d)){n.className='filled';n.append(entryView(d))}else{n.className='closed';n.append(mk('b','',{textContent:'Как прошел твой день?'}),mk('span','small',{textContent:'Нажми, чтобы записать'}))}}
+let draft=null;
+function draftUI(){$('#moods').innerHTML=MOODS.map(m=>`<button type="button" data-m="${m[0]}" class="${draft.mood===m[0]?'on':''}" style="--c:${m[2]}" aria-pressed="${draft.mood===m[0]}"><i>${face(m[0])}</i>${m[1]}</button>`).join('');
+$$('[data-m]').forEach(b=>b.onclick=()=>{const v=+b.dataset.m;draft.mood=draft.mood===v?0:v;draftUI();if(draft.mood)$(`[data-m="${v}"] i`).classList.add('bounce')});
+$('#sport').textContent=draft.sport?'Отменить тренировку':'Была тренировка';$('#sport').classList.toggle('on',draft.sport);
+$('#dpics').replaceChildren(pics(draft.photos,p=>{draft.photos.splice(draft.photos.indexOf(p),1);draftUI()}))}
+function openDiary(k){const d=S.days[k]||{};draft={k,mood:d.mood||0,sport:!!d.sport,photos:(d.photos||[]).map(id=>({id}))};
+$('#dtitle').textContent=k===today()?'Как прошел твой день?':fmt(date(k));$('#dtext').value=d.note||'';draftUI();$('#books').classList.remove('on');$('#diary').classList.add('on');$('#diary').scrollTop=0}
+$('#note').onclick=()=>openDiary(today());$('#note').onkeydown=e=>{if(e.key==='Enter')openDiary(today())};
+$('#sport').onclick=()=>{draft.sport=!draft.sport;draftUI();if(draft.sport)$('#sport').classList.add('bounce');else $('#sport').classList.remove('bounce')};
+$('#dfile').onchange=async e=>{const files=[...e.target.files],target=draft;e.target.value='';for(const f of files){if(target.photos.length>=6){toast('Не больше 6 фото в день');break}try{target.photos.push({url:await shrink(f)})}catch(x){toast('Не получилось открыть фото')}}if(draft===target)draftUI()};
+$('#dcancel').onclick=()=>$('#diary').classList.remove('on');
+$('#dsave').onclick=async()=>{const btn=$('#dsave');if(btn.disabled)return;btn.disabled=true;try{const k=draft.k,ids=[];
+for(const p of draft.photos){if(!p.id){p.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await putPhoto(p.id,p.url)}ids.push(p.id)}
+const d=day(k),old=d.photos||[];Object.assign(d,{note:$('#dtext').value.trim(),mood:draft.mood,sport:draft.sport,photos:ids});save();
+old.filter(id=>!ids.includes(id)).forEach(id=>delPhoto(id).catch(()=>{}));
+$('#diary').classList.remove('on');if(cur==='home'){tips();showNote();$('#note').classList.add('landed');$('#note').scrollIntoView({block:'center',behavior:'smooth'})}}catch(x){toast('Не получилось сохранить фото: проверь место на телефоне')}btn.disabled=false};
+$('#book').onclick=()=>{const keys=Object.keys(S.days).filter(k=>hasEntry(S.days[k])).sort().reverse();
+$('#blist').replaceChildren(...keys.map(k=>{const w=mk('div','past'),e=mk('button','s',{textContent:'Изменить'});e.onclick=()=>openDiary(k);w.append(mk('h3','',{textContent:fmt(date(k),{day:'numeric',month:'long',year:'numeric'})}),entryView(S.days[k]),mk('div','row'));w.lastChild.append(e);return w}));
+if(!keys.length)$('#blist').append(mk('p','small',{textContent:'Здесь появятся твои записи.'}));$('#books').classList.add('on');$('#books').scrollTop=0};
+$('#bclose').onclick=()=>$('#books').classList.remove('on');
+
+/* календарь событий */
+let emonth=new Date(),esel=today(),editId=null;
+const sortEv=a=>a.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t));
+function calendar(){const y=emonth.getFullYear(),m=emonth.getMonth();$('#emon').textContent=fmt(emonth,{month:'long',year:'numeric'}).replace(' г.','');
+let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7);
+const busy=new Set(S.events.map(e=>e.d));
+for(let i=1;i<=new Date(y,m+1,0).getDate();i++){const k=iso(new Date(y,m,i,12));h+=`<button class="day ${busy.has(k)?'ev':''} ${k===today()?'today':''} ${k===esel?'sel':''}" data-e-day="${k}">${i}</button>`}
+$('#ecal').innerHTML=h;$$('[data-e-day]').forEach(b=>b.onclick=()=>{esel=b.dataset.eDay;resetForm();calendar()});
+$('#eday').textContent=fmt(date(esel),{weekday:'long',day:'numeric',month:'long'});
+const list=sortEv(S.events.filter(e=>e.d===esel));
+$('#elist').replaceChildren(...list.map(e=>{const row=mk('div','ev-row'),t=mk('span','',{textContent:e.title});t.prepend(mk('small','',{textContent:e.t||'весь день'}));
+const ed=mk('button','s',{textContent:'Изменить'}),bell=mk('button','s',{textContent:'🔔'}),x=mk('button','s',{textContent:'×'});bell.setAttribute('aria-label','Напоминание в календарь iPhone');x.setAttribute('aria-label','Удалить событие');
+ed.onclick=()=>{editId=e.id;$('#etitle').value=e.title;$('#edate').value=e.d;$('#etime').value=e.t;$('#eadd').textContent='Сохранить';$('#etitle').focus()};
+bell.onclick=()=>icsEvent(e);
+x.onclick=()=>{if(!confirm('Удалить событие?'))return;S.events=S.events.filter(q=>q!==e);save();resetForm();calendar();sendEvent(e,null)};
+row.append(t,ed,...(S.calSync?[]:[bell]),x);return row}));
+if(!list.length)$('#elist').append(mk('p','small',{textContent:'На этот день ничего нет.'}));
+$('#csync').checked=!!S.calSync}
+function resetForm(){editId=null;$('#etitle').value='';$('#etime').value='';$('#edate').value=esel;$('#eadd').textContent='Добавить событие'}
+const stamp=e=>e?`${e.d} ${e.t||'09:00'}|${e.title}`:'-|-';
+/* одна команда и добавляет, и переносит, и удаляет: старое|название|новое|название */
+function sendEvent(oldE,newE){if(S.calSync)location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Событие сайта')+'&input=text&text='+encodeURIComponent(stamp(oldE)+'|'+stamp(newE))}
+$('#eform').onsubmit=ev=>{ev.preventDefault();const title=$('#etitle').value.replace(/[|\n]/g,' ').trim(),d=$('#edate').value,t=$('#etime').value;if(!title||!d)return toast('Напиши название и дату');
+const i=S.events.findIndex(e=>e.id===editId),old=i>=0?{...S.events[i]}:null,n={id:old?.id||Date.now().toString(36),d,t,title,phone:!!S.calSync};
+if(i>=0)S.events[i]=n;else S.events.push(n);esel=d;emonth=date(d);save();resetForm();calendar();sendEvent(old?.phone?old:null,n)};
+function icsEvent(e){const f=s=>s.replaceAll('-','').replace(':',''),esc=s=>s.replace(/[\\;,]/g,'\\$&');
+const when=e.t?[`DTSTART:${f(e.d)}T${f(e.t)}00`,'DURATION:PT1H']:[`DTSTART;VALUE=DATE:${f(e.d)}`];
+download('sobytie.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zdorovie//RU','BEGIN:VEVENT',`UID:${e.id}@zdorovie`,`DTSTAMP:${f(today())}T000000Z`,...when,`SUMMARY:${esc(e.title)}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc(e.title)}`,`TRIGGER:${e.t?'-PT30M':'PT9H'}`,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar')}
+function importEvents(text){const got=[];for(const line of (text||'').split(/\r?\n/)){const m=/^\s*(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s*\|\s*(.+?)\s*$/.exec(line);if(m)got.push({id:'p'+got.length+Date.now().toString(36),d:m[1],t:m[2]==='00:00'?'':m[2],title:m[3],phone:true})}
+if(!got.length)return toast('В буфере нет событий. Сначала нажми «Получить»');
+const from=today(),to=iso(add(new Date(),60)),seen=new Set(got.map(e=>e.d+e.title));
+/* на 60 дней вперёд верим календарю телефона, свои неотправленные события оставляем */
+S.events=S.events.filter(e=>e.d<from||e.d>to||(!e.phone&&!seen.has(e.d+e.title))).concat(got.filter(e=>e.d>=from&&e.d<=to));save();calendar();toast('Событий из календаря: '+got.length)}
+$('#eprev').onclick=()=>{emonth=new Date(emonth.getFullYear(),emonth.getMonth()-1,1);calendar()};
+$('#enext').onclick=()=>{emonth=new Date(emonth.getFullYear(),emonth.getMonth()+1,1);calendar()};
+$('#csync').onchange=e=>{S.calSync=e.target.checked;save();calendar()};
+$('#cget').onclick=()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent('События для сайта')};
+$('#cput').onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){t=prompt('Вставь сюда скопированный текст')}if(t!==null)importEvents(t)};
+function home(){calendar();if(!$('#edate').value)resetForm();showNote();showGoals()}
 
 /* питание */
 function food(){const d=day();
@@ -586,7 +716,15 @@ data.forEach((d,i)=>{const x=i*w;if(d.v){const h=8+(d.v-min)/((max-min)||1)*110;
 if(d.k)s+=`<rect data-day="${d.k}" x="${x}" y="0" width="${w}" height="150" fill="transparent"/>`;
 if(data.length<=12||i%5===0)s+=`<text x="${x+w/2}" y="145" text-anchor="middle">${d.l}</text>`});
 $(el).innerHTML=s+'</svg>'+(v.length?`<p class="small">В среднем: <b>${+(v.reduce((a,b)=>a+b)/v.length).toFixed(dec)}</b>${period===365?' (по месяцам)':''}. Максимум: ${+max.toFixed(dec)}.</p>`:'<p class="small">Пока нет записей за этот период.</p>')}
-function stats(){chart('#c1',series(k=>S.days[k]?.water),'#62b8e6',0,true);chart('#c2',series(k=>S.sleep[k]&&hours(S.sleep[k])),'#c95f84',1,true);chart('#c3',series(k=>S.meas[k]?.w),'#8fba5c',1,false);extras()}
+function line(el,data,dec){const v=data.filter(d=>d.v).map(d=>d.v),w=320/data.length;
+const max=Math.max(...v),min=Math.min(...v),X=i=>i*w+w/2,Y=n=>max===min?70:118-(n-min)/(max-min)*96;
+let s='<svg class="chart" viewBox="0 0 320 150">';for(const y of[22,70,118])s+=`<line x1="0" x2="320" y1="${y}" y2="${y}" stroke="var(--leaf)" stroke-dasharray="3 5"/>`;
+const pts=data.map((d,i)=>d.v?[X(i),Y(d.v),d.v]:null).filter(Boolean);
+if(pts.length>1)s+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--moss)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--milk)" stroke="var(--moss)" stroke-width="3"/>`;if(data.length<=12)s+=`<text x="${p[0]}" y="${p[1]-10}" text-anchor="middle">${+p[2].toFixed(dec)}</text>`});
+data.forEach((d,i)=>{if(d.k)s+=`<rect data-day="${d.k}" x="${i*w}" y="0" width="${w}" height="150" fill="transparent"/>`;if(data.length<=12||i%5===0)s+=`<text x="${X(i)}" y="145" text-anchor="middle">${d.l}</text>`});
+$(el).innerHTML=s+'</svg>'+(v.length?`<p class="small">Последний: <b>${+v[v.length-1].toFixed(dec)}</b> кг. От ${+min.toFixed(dec)} до ${+max.toFixed(dec)}.</p>`:'<p class="small">Пока нет записей за этот период.</p>')}
+function stats(){chart('#c1',series(k=>S.days[k]?.water),'#62b8e6',0,true);chart('#c2',series(k=>S.sleep[k]&&hours(S.sleep[k])),'#c95f84',1,true);line('#c3',series(k=>S.meas[k]?.w),1);extras()}
 
 /* круговые диаграммы и кружочки */
 function keys(){const r=[],n=new Date();const from=period===365?new Date(n.getFullYear(),n.getMonth()-11,1,12):add(n,1-period);for(let d=from;iso(d)<=today();d=add(d,1))r.push(iso(d));return r}
@@ -609,7 +747,13 @@ dots('#d5',k=>S.days[k]?.sport&&'#5b8a30','Тренировок');
 }
 let editing=false;
 function setEdit(on){editing=on;$('#stats').classList.toggle('editing',on);const b=$('#goedit');b.classList.toggle('on',on);b.textContent=on?'Выключить изменение':'Изменить данные';b.setAttribute('aria-pressed',on);if(!on)$('#editor').classList.remove('on')}
-$('#stats').addEventListener('click',e=>{if(!editing)return;const t=e.target.closest('[data-day]');if(t){if(t.dataset.day>today())return;edit(t.dataset.day);$('#editor').classList.add('on');$('#editor').scrollTop=0}else if(period===365&&e.target.closest('svg'))toast('Чтобы изменить день, открой «Неделю» или «Месяц»')});
+$('#stats').addEventListener('click',e=>{if(!editing)return;const card=e.target.closest('.card'),kind=card&&KINDS[card.querySelector('[id]')?.id];if(!kind)return;const t=e.target.closest('[data-day]');if(t&&t.dataset.day>today())return;
+only(kind);edit(t?t.dataset.day:iso(add(new Date(),-1)));$('#editor').classList.add('on');$('#editor').scrollTop=0});
+const KINDS={c1:'water',p2:'water',c2:'sleep',p3:'sleep',c3:'weight',p1:'kcal',d1:'sweet',d2:'flour',d3:'snack',d4:'mood',d5:'sport'};
+const TITLES={water:'Вода',sleep:'Сон',weight:'Вес',kcal:'Калории',sweet:'Сладкое',flour:'Мучное',snack:'Перекус',mood:'Настроение',sport:'Тренировка'};
+function only(kind){const box=id=>$(id).parentElement,show=(el,on)=>el.style.display=on?'':'none';
+show(box('#ew'),kind==='water');show(box('#ek'),kind==='kcal');show(box('#em'),kind==='mood');show(box('#ev'),kind==='weight');show(box('#eb'),kind==='sleep');show(box('#eu'),kind==='sleep');
+$$('[data-e]').forEach(b=>show(b,b.dataset.e===kind));$('#editor h2').textContent=TITLES[kind]}
 $('#ecancel').onclick=()=>setEdit(false);
 /* редактор прошлых дней */
 let flags={};
@@ -641,13 +785,14 @@ const m=(h/100)**2,lo=Math.round(18.5*m),hi=Math.round(24.9*m);S.goalV=Math.roun
 $('#avain').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
 img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);S.ava=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);save();header()};
 img.onerror=()=>toast('Не получилось открыть фото');img.src=u};
-$('#exp').onclick=async()=>{const name=`zdorovie-${today()}.json`,text=JSON.stringify(S),file=new File([text],name,{type:'application/json'});
+$('#exp').onclick=async()=>{const photos={};for(const d of Object.values(S.days))for(const id of d.photos||[]){try{const v=await getPhoto(id);if(v)photos[id]=v}catch(e){}}
+const name=`zdorovie-${today()}.json`,text=JSON.stringify({...S,photos}),file=new File([text],name,{type:'application/json'});
 if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}download(name,text,'application/json')};
 $('#impb').onclick=()=>$('#imp').click();
 $('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 if(!obj(o.days)||!obj(o.meas)||!obj(o.sleep)||!obj(o.sex)||!Array.isArray(o.periods))throw 0;
-if(!confirm('Заменить все текущие данные данными из файла?'))return;S=Object.assign(structuredClone(DEF),o);save();header();applyTheme();settings();toast('Данные восстановлены')}catch(_){toast('Это не файл копии «Здоровья»')}};
+if(!confirm('Заменить все текущие данные данными из файла?'))return;for(const[id,v]of Object.entries(o.photos||{}))if(typeof v==='string'&&v.startsWith('data:image/'))await putPhoto(id,v);delete o.photos;if(!Array.isArray(o.events))o.events=[];S=Object.assign(structuredClone(DEF),o);save();header();applyTheme();settings();toast('Данные восстановлены')}catch(_){toast('Это не файл копии «Здоровья»')}};
 
 /* меню */
 const TABS=[['home','Главная','<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>'],['food','Питание','<path d="M6 3v8a3 3 0 0 0 3 3v7M12 3v8a3 3 0 0 1-3 3M9 3v7M18 21V3c-3 2-4 6-3 11h3"/>'],['body','Измерения','<rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3"/>'],['sleep','Сон','<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>'],['cycle','Цикл','<path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12Z"/>'],['stats','Статистика','<path d="M5 21v-8M12 21V4M19 21v-12"/>'],['settings','Настройки','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>']];
@@ -655,11 +800,11 @@ const R={home,food,body,sleep,cycle,stats,settings};let cur='home';
 const btn=(id,name,path)=>`<button data-t="${id}"><svg viewBox="0 0 24 24">${path}</svg>${name}</button>`;
 const main=id=>TABS.find(t=>t[0]===id);
 const INNER=['food','body','sleep','cycle','stats'],TONE={food:'var(--blush)',body:'var(--leaf)',sleep:'var(--blush)',cycle:'var(--leaf)',stats:'var(--blush)'};
-$('#nav').innerHTML=btn(...main('home'))+btn('menu','Выбрать','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')+btn(...main('settings'));
+$('#nav').innerHTML=btn(...main('home'))+btn('menu','Здоровье','<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>')+btn(...main('settings'));
 $('#tiles').innerHTML=INNER.map(id=>{const t=main(id);const n=INNER.indexOf(id),a=(162-36*n)*Math.PI/180;return`<button data-go="${id}" style="--x:${Math.round(122*Math.cos(a))}px;--y:${Math.round(122*Math.sin(a))-34}px;--d:${n*40}ms"><i style="--c:${TONE[id]}"><svg viewBox="0 0 24 24">${t[2]}</svg></i>${t[1]}</button>`}).join('');
 function navState(){const open=$('#menu').classList.contains('on');$$('#nav button').forEach(b=>{const t=b.dataset.t;b.classList.toggle('on',open?t==='menu':t===cur||(t==='menu'&&INNER.includes(cur)))});$('#nav [data-t=menu]').setAttribute('aria-expanded',open)}
 function menu(open){$('#menu').classList.toggle('on',open);$$('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===cur));navState()}
-function show(t){setEdit(false);cur=t;$('header').classList.toggle('compact',t!=='home');$('#tip').hidden=t!=='home';if(t==='home')tips();$$('.page').forEach(p=>p.classList.toggle('on',p.id===t));menu(false);R[t]();scrollTo(0,0)}
+function show(t){setEdit(false);$$('.sheet').forEach(x=>x.classList.remove('on'));cur=t;$('header').classList.toggle('compact',t!=='home');$('#tip').hidden=t!=='home';if(t==='home')tips();$$('.page').forEach(p=>p.classList.toggle('on',p.id===t));menu(false);R[t]();scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>b.dataset.t==='menu'?menu(!$('#menu').classList.contains('on')):show(b.dataset.t));
 $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $('#menu').onclick=e=>{if(e.target.id==='menu')menu(false)};
