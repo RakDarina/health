@@ -258,12 +258,19 @@ details{margin-top:12px;font-size:13px;color:var(--mute)}summary{font-weight:800
 .wsheet>div{max-width:480px;margin:auto;background:#fff9f0;border:3px solid #7a4a35;border-radius:28px;padding:18px 16px;animation:open .55s cubic-bezier(.2,1,.3,1);color:#4a2b22}
 .wsheet h2{color:#4a2b22}
 .wsheet label{color:#7a4a35}
-.book3d{display:flex;justify-content:center;perspective:900px;margin:6px 0 16px}
-.side{width:132px;height:198px;background:var(--c) center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:800 14px var(--body);padding:8px;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 14px 20px -8px #0008;text-shadow:0 1px 3px #0008}
-.side.back{transform-origin:100% 50%;transform:rotateY(24deg);border-radius:8px 0 0 8px;animation:openL .8s cubic-bezier(.3,1.3,.4,1)}
-.side.front{transform-origin:0 50%;transform:rotateY(-24deg);border-radius:0 8px 8px 0;animation:openR .8s cubic-bezier(.3,1.3,.4,1)}
-.mid{width:18px;height:198px;background:var(--c) center/cover;filter:brightness(.8)}
-@keyframes openL{from{transform:rotateY(88deg)}}@keyframes openR{from{transform:rotateY(-88deg)}}
+.book3d{height:236px;display:flex;align-items:center;justify-content:center;perspective:1100px;margin:4px 0 4px;touch-action:pan-y;cursor:grab}
+.bbox{position:relative;width:138px;height:206px;transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,1,.3,1);animation:bookin .9s cubic-bezier(.2,1,.3,1)}
+.bbox.drag{transition:none}
+@keyframes bookin{from{transform:rotateX(-6deg) rotateY(-55deg) translateY(16px)}}
+.bface{position:absolute;backface-visibility:hidden;background:var(--c) center/cover}
+.bfront,.bback{inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:800 15px var(--body);padding:10px;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 3px #0008;border-radius:2px 7px 7px 2px}
+.bfront{transform:translateZ(15px);box-shadow:inset 7px 0 6px -4px #0005,inset 9px 0 2px -7px #fff9}
+.bback{transform:rotateY(180deg) translateZ(15px);border-radius:7px 2px 2px 7px}
+.bspine{width:30px;height:206px;left:54px;transform:rotateY(-90deg) translateZ(69px);box-shadow:inset 6px 0 8px #0004,inset -5px 0 7px #fff3}
+.bpages{width:28px;height:198px;left:55px;top:4px;transform:rotateY(90deg) translateZ(66px);background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e4d5bd 2px 3px)}
+.btop{width:134px;height:28px;top:89px;transform:rotateX(90deg) translateZ(99px);background:repeating-linear-gradient(#fffaf0 0 2px,#e4d5bd 2px 3px)}
+.nowrow i{background-size:cover!important;background-position:center!important}
+.spine.reading:before{content:"";position:absolute;left:11px;right:auto;top:0;width:12px;height:26px;background:#e0455a;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:1}
 .rate{display:flex;justify-content:center;gap:2px}.rate button{background:none!important;border:0!important;box-shadow:none!important;font-size:30px;padding:0 4px;color:#d9c2ae!important}.rate button.on{color:#f0a91b!important}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
 .item{background:#fff;border:3px solid #ecd6c2;border-radius:20px;padding:8px;text-align:center;font:800 12.5px var(--body);box-shadow:none}
@@ -445,12 +452,12 @@ div.ghost.task{box-shadow:0 8px 20px #0005;border:2px solid #7a4a35;transform:ro
 <p class="small" style="margin-top:10px">Нажимай утром, подтянется и вес.</p>
 <details><summary>Как настроить команду (один раз)</summary><p class="small" style="margin-top:12px">1. В MyFitness (Mi Fitness) включи передачу сна в «Здоровье» Apple, а в Zepp Life передачу веса.<br>
 2. В «Командах» создай команду <b>Мои данные</b>.<br>
-3. «Найти образцы здоровья»: тип «Сон», за последний 1 день, по дате начала, сначала старые, лимит 1.<br>
-4. «Форматировать дату»: дата начала, свой формат <b>HH:mm</b>.<br>
-5. Снова «Найти образцы здоровья»: сон, по дате окончания, сначала новые, лимит 1.<br>
-6. «Форматировать дату»: дата окончания, <b>HH:mm</b>.<br>
-7. Ещё «Найти образцы здоровья»: тип «Вес», за последний 1 день, сначала новые, лимит 1.<br>
-8. «Текст»: <b>сон</b> [время из шага 4] [время из шага 6] <b>вес</b> [образец из шага 7, поле «Значение»].<br>
+3. «Найти данные Здоровья»: тип «Сон», начало в последн. <b>2 дня</b>, ограничение выключено.<br>
+4. «Форматировать дату»: «Начало», «Другой», строка <b>yyyy-MM-dd HH:mm</b>.<br>
+5. Снова такой же «Найти данные Здоровья» для сна.<br>
+6. «Форматировать дату»: «Окончание», <b>yyyy-MM-dd HH:mm</b>.<br>
+7. Ещё «Найти данные Здоровья»: тип «Вес», за последний 1 день, сначала новые, лимит 1.<br>
+8. «Текст»: <b>сон</b> [время из шага 4] [время из шага 6] <b>вес</b> [данные из шага 7, поле «Значение»].<br>
 9. «Скопировать в буфер обмена».</p></details></details></div>
 <div class="card"><h2>График сна</h2><div id="schart"></div><p class="small">Нажми на столбик, чтобы изменить ночь.</p>
 <label for="sd">Дата пробуждения</label><input id="sd" type="date">
@@ -1083,14 +1090,21 @@ s+=`<text x="${x+15}" y="185" text-anchor="middle">${fmt(d,{weekday:'short'})}</
 $('#schart').innerHTML=s+'</svg>';$$('[data-n]').forEach(g=>g.onclick=()=>fillNight(g.dataset.n));
 if(!$('#sd').value)fillNight(today())}
 $$('[data-watch=get]').forEach(b=>b.onclick=()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent('Мои данные')});
-function watchData(text){const t=text||'',done=[];
-const m=/сон\s*(\d{1,2}):(\d{2})\s+(\d{1,2}):(\d{2})/i.exec(t);
-if(m&&+m[1]<24&&+m[3]<24&&+m[2]<60&&+m[4]<60){const n={b:pad(+m[1])+':'+m[2],w:pad(+m[3])+':'+m[4]},h=hours(n);
-if(h>=1&&h<=16){S.sleep[today()]=n;if(S.alarm?.key===today())S.alarm.key=null;done.push(`сон ${n.b} – ${n.w}`)}}
+function lastNight(t){const ms=(t.match(/\d{4}-\d\d-\d\d \d{1,2}:\d\d/g)||[]).map(x=>{const a=x.split(/\D+/).map(Number);return new Date(a[0],a[1]-1,a[2],a[3],a[4]).getTime()});
+if(ms.length<2||ms.length%2)return null;
+const h=ms.length/2,from=ms.slice(0,h).sort((a,b)=>a-b),to=ms.slice(h).sort((a,b)=>a-b),all=[];
+from.forEach((f,i)=>{const l=all[all.length-1];if(l&&f-l[1]<=72e5)l[1]=Math.max(l[1],to[i]);else all.push([f,to[i]])});
+return all.filter(x=>iso(new Date(x[1]))===today()).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0]||null}
+function watchData(text){const t=text||'',done=[],miss=[],hm=x=>{const d=new Date(x);return pad(d.getHours())+':'+pad(d.getMinutes())},dated=/\d{4}-\d\d-\d\d/.test(t);
+const night=dated?lastNight(t):null,old=dated?null:/сон\s*(\d{1,2}):(\d{2})\s+(\d{1,2}):(\d{2})/i.exec(t);
+const n=night?{b:hm(night[0]),w:hm(night[1])}:old&&+old[1]<24&&+old[3]<24&&+old[2]<60&&+old[4]<60?{b:pad(+old[1])+':'+old[2],w:pad(+old[3])+':'+old[4]}:null;
+const len=n?hours(n):0;if(len>=1&&len<=16){S.sleep[today()]=n;if(S.alarm?.key===today())S.alarm.key=null;done.push(`сон ${n.b} – ${n.w}`)}
+else miss.push(len>16?'сон получился длиннее 16 часов':'сна за эту ночь нет');
 const q=/вес\s*(\d{2,3}(?:[.,]\d+)?)/i.exec(t);
 if(q){const w=Math.round(parseFloat(q[1].replace(',','.'))*10)/10;if(w>=25&&w<=300){S.meas[today()]={...S.meas[today()],w};S.weight=w;done.push(`вес ${w} кг`)}}
-if(!done.length)return toast('В буфере нет данных. Сначала нажми «Получить»');
-save();fillNight(today());R[cur]();celebrate();toast('Записала: '+done.join(', '))}
+if(!q)miss.push('веса за сутки нет');
+if(!done.length)return toast(/сон|вес/i.test(t)?'Не записала: '+miss.join(', '):'В буфере нет данных. Сначала нажми «Получить»');
+save();fillNight(today());R[cur]();celebrate();toast('Записала: '+done.join(', ')+(miss.length?'. Но '+miss.join(', '):''))}
 $$('[data-watch=put]').forEach(b=>b.onclick=async()=>{let t;try{t=await navigator.clipboard.readText()}catch(e){t=prompt('Вставь сюда скопированный текст')}if(t!==null)watchData(t)});
 $('#sd').onchange=()=>fillNight($('#sd').value);
 $('#ssave').onclick=()=>{const k=$('#sd').value,b=$('#sb').value,w=$('#sw').value;if(!k||!b||!w)return toast('Заполни дату и время');S.sleep[k]={b,w};save();sleep();celebrate();toast('Сохранено')};
@@ -1467,15 +1481,15 @@ function pet(){const h=$('#hearts');for(let i=0;i<4;i++){const x=115+i*26;h.inse
 function wallBg(el){const id=lookId('wall'),svg=`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'>${wallArt(id).replace(/^<pattern[^>]*>|<\/pattern>$/g,'')}</svg>`;el.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
 
 const CAP=8;
-function spine(b){const e=mk('button','spine');e.dataset.id=b.id;e.setAttribute('aria-label',b.title);const h=104+[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%26;e.style.height=h+'px';e.style.backgroundColor=colorOf(b.id);e.append(mk('span','',{textContent:b.title}));photoBg(e,b.spine);e.onclick=()=>openBook(b);return e}
+function spine(b){const e=mk('button','spine');e.dataset.id=b.id;e.setAttribute('aria-label',b.title);if(b.st==='now')e.classList.add('reading');const h=104+[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%26;e.style.height=h+'px';e.style.backgroundColor=colorOf(b.id);e.append(mk('span','',{textContent:b.title}));photoBg(e,b.spine);e.onclick=()=>openBook(b);return e}
 let casePage=0;
 const pageText=b=>b.pages?`стр. ${b.page||0} из ${b.pages} · ${Math.round(Math.min((b.page||0)/b.pages,1)*100)}%`:b.page?`стр. ${b.page}`:'отметь страницу';
 const bar=(a,b)=>{const e=mk('em','pbar'),f=mk('i');f.style.width=(b?Math.min((a||0)/b,1)*100:0)+'%';e.append(f);return e};
 const SERIES=[0,2,4];
 const epText=x=>[x.season?`сезон ${x.season}`:'',x.eps?`${x.seen||0} из ${x.eps} серий`:x.seen?`серий: ${x.seen}`:''].filter(Boolean).join(' · ');
-function shelves(scr){wallBg(scr);const[w,edge]=look('case'),read=M().books.filter(b=>b.st==='done'),count=Math.max(4,Math.max(-1,...read.map(b=>b.shelf||0))+1,Math.floor(read.length/CAP)+1),pages=Math.ceil(count/4);casePage=Math.min(casePage,pages-1);
+function shelves(scr){wallBg(scr);const[w,edge]=look('case'),read=onShelf(),count=Math.max(4,Math.max(-1,...read.map(b=>b.shelf||0))+1,Math.floor(read.length/CAP)+1),pages=Math.ceil(count/4);casePage=Math.min(casePage,pages-1);
 const c=mk('div','case');c.style.setProperty('--wood',w);c.style.setProperty('--edge',edge);const deco=[...(M().use.deco||[])];
-for(let i=casePage*4;i<casePage*4+4;i++){const row=mk('div','shelf');row.dataset.zone=i;for(const b of read.filter(b=>(b.shelf||0)===i))row.append(spine(b));
+for(let i=casePage*4;i<casePage*4+4;i++){const row=mk('div','shelf');row.dataset.zone=i;for(const b of read.filter(b=>b.shelf===i))row.append(spine(b));
 if(row.children.length<CAP-1){const d=deco.shift();if(d)row.insertAdjacentHTML('beforeend',`<svg class="deco" viewBox="0 0 40 56">${DECO[d]}</svg>`)}c.append(row)}
 const add=mk('button','wbtn wadd',{textContent:'＋ Добавить прочитанную'});add.onclick=()=>form('books',null,'done');
 const want=M().books.filter(b=>b.st==='want'),cart=mk('button','cart');cart.innerHTML=`<svg viewBox="0 0 170 118" aria-hidden="true">${want.slice(0,7).map((b,i)=>`<rect x="${36+i*14}" y="${22+i*5%14}" width="13" height="56" rx="2" fill="${colorOf(b.id)}" transform="rotate(${(i%3-1)*7} ${42+i*14} 60)"/>`).join('')}<path d="M10 40h16l18 56h90l18-44H32" fill="#ffffff66" stroke="#7a4a35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 66h112M48 80h94M60 54v40M84 54v40M108 54v40M132 54v40" stroke="#7a4a35" stroke-width="2.5" opacity=".65"/><circle cx="54" cy="108" r="8" fill="#e0455a" stroke="#7a4a35" stroke-width="3"/><circle cx="126" cy="108" r="8" fill="#e0455a" stroke="#7a4a35" stroke-width="3"/></svg><span>Хочу прочитать: ${want.length}</span>`;cart.onclick=openCart;
@@ -1485,7 +1499,8 @@ const addNow=mk('button','wbtn wadd',{textContent:'＋ Читаю сейчас'}
 if(pages>1){const nav=mk('div','casenav'),l=wbtn('‹',()=>{casePage--;world('books')}),r=wbtn('›',()=>{casePage++;world('books')});l.disabled=!casePage;r.disabled=casePage===pages-1;l.setAttribute('aria-label','Предыдущий шкаф');r.setAttribute('aria-label','Следующий шкаф');nav.append(l,mk('b','',{textContent:`Шкаф ${casePage+1} из ${pages}`}),r);scr.append(nav)}
 scr.append(c,mk('p','',{className:'small',style:'text-align:center;margin-top:8px;font-weight:700',textContent:read.length?'Зажми книгу, чтобы переставить':''}),add,cart);
 sortable(c,(zones,el)=>{const m=M();if(zones.some(z=>z.ids.length>CAP)){toast('На этой полке нет места');return world('books')}for(const z of zones)for(const id of z.ids)m.books.find(b=>b.id===id).shelf=+z.key;reorder(m.books,zones);save();world('books')})}
-function freeShelf(){const read=M().books.filter(b=>b.st==='done');let i=0;while(read.filter(b=>(b.shelf||0)===i).length>=CAP)i++;return i}
+function onShelf(){const all=M().books.filter(b=>b.st==='done'||b.st==='now');for(const b of all)if(b.st==='now'&&b.shelf==null)b.shelf=freeShelf();return all}
+function freeShelf(){const read=M().books.filter(b=>(b.st==='done'||b.st==='now')&&b.shelf!=null);let i=0;while(read.filter(b=>(b.shelf||0)===i).length>=CAP)i++;return i}
 /* видимые элементы занимают свои же места в списке, но в новом порядке */
 function reorder(list,zones){const ids=zones.flatMap(z=>z.ids),by=new Map(list.map(x=>[x.id,x])),set=new Set(ids);let n=0;for(let i=0;i<list.length;i++)if(set.has(list[i].id))list[i]=by.get(ids[n++])}
 
@@ -1511,14 +1526,20 @@ function closeW(){$$('.wsheet').forEach(x=>x.remove())}
 function sheet(){closeW();const s=mk('div','wsheet'),b=mk('div');s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.append(b);$('#world').append(s);return b}
 const wbtn=(text,fn,cls='')=>mk('button',cls,{type:'button',textContent:text,onclick:fn});
 const wrow=(...b)=>{const r=mk('div','wrow');r.append(...b);return r};
+function turnable(area,el){let a=28,x=null;const set=()=>el.style.setProperty('--ry',a+'deg');set();
+area.onpointerdown=e=>{x=e.clientX;el.style.animation='none';el.classList.add('drag');area.setPointerCapture(e.pointerId)};
+area.onpointermove=e=>{if(x!==null){a+=(e.clientX-x)*.9;x=e.clientX;set()}};
+area.onpointerup=area.onpointercancel=()=>{x=null;el.classList.remove('drag')}}
 function openBook(b){const box=sheet(),d=mk('div','book3d');d.style.setProperty('--c',colorOf(b.id));
-const back=mk('div','side back'),mid=mk('div','mid'),front=mk('div','side front',{textContent:b.title});photoBg(back,b.back);photoBg(mid,b.spine);photoBg(front,b.cover);d.append(back,mid,front);
+const bb=mk('div','bbox'),front=mk('div','bface bfront',{textContent:b.title}),back=mk('div','bface bback'),side=mk('div','bface bspine');photoBg(front,b.cover);photoBg(back,b.back);photoBg(side,b.spine);
+bb.append(front,back,side,mk('div','bface bpages'),mk('div','bface btop'));d.append(bb);turnable(d,bb);
 box.append(d,mk('h2','',{textContent:b.title,style:'text-align:center'}),mk('p','',{textContent:b.author||'',style:'text-align:center;font-weight:700'}));
+d.after(mk('p','small',{textContent:'Проведи по книге, чтобы повернуть',style:'text-align:center;margin:0 0 8px;font-size:12px'}));
 if(b.rate)box.append(mk('p','stars',{textContent:'★'.repeat(b.rate)+'☆'.repeat(5-b.rate),style:'text-align:center;font-size:26px'}));
 if(b.st==='now'){const pg=mk('input','',{type:'number',inputMode:'numeric',min:0,value:b.page||''}),all=mk('input','',{type:'number',inputMode:'numeric',min:1,value:b.pages||''});pg.id='bpg';all.id='bpgs';const r=wrow();for(const[l,el]of[['Остановилась на странице',pg],['Всего страниц',all]]){const d=mk('div');d.append(mk('label','',{textContent:l,htmlFor:el.id}),el);r.append(d)}
 box.append(mk('p','',{textContent:pageText(b),style:'text-align:center;font-weight:800'}),bar(b.page,b.pages),r,wrow(wbtn('Запомнить страницу',()=>{const n=Math.max(0,Math.round(+pg.value||0)),t=Math.max(0,Math.round(+all.value||0));if(t&&n>t)return toast('Страница больше, чем всего в книге');b.page=n;b.pages=t;save();world('books');openBook(b);toast('Запомнила')},'main')))}
 if(b.st==='want')box.append(wrow(wbtn('Начала читать',()=>{b.st='now';save();world('books');openBook(b)},'main')));
-if(b.st!=='done')box.append(wrow(wbtn('Прочитала!',()=>{b.st='done';b.shelf=freeShelf();const n=pay('books',b);save();world('books');if(n)party(n)},'main')));
+if(b.st!=='done')box.append(wrow(wbtn('Прочитала!',()=>{b.shelf??=freeShelf();b.st='done';const n=pay('books',b);save();world('books');if(n)party(n)},'main')));
 box.append(wrow(wbtn('Изменить',()=>form('books',b)),wbtn('Закрыть',closeW)))}
 function openCart(){const box=sheet();box.append(mk('h2','',{textContent:'Корзина: хочу прочитать'}));const g=mk('div','grid');g.dataset.zone='want';
 M().books.filter(b=>b.st==='want').forEach(b=>{const p=poster('books',b);p.onclick=()=>openBook(b);g.append(p)});
@@ -1547,7 +1568,7 @@ const list=M()[k],wasDone=it?.st==='done';Object.assign(v,{title:t,st:state.valu
 const int=i=>Math.max(0,Math.round(+i.value||0));
 if(pPages){v.pages=int(pPages);v.page=v.pages?Math.min(int(pPage),v.pages):int(pPage)}
 if(pEps){v.season=int(pSeason);v.eps=int(pEps);v.seen=v.eps?Math.min(int(pSeen),v.eps):int(pSeen)}
-if(k==='books'&&v.st==='done'&&!wasDone)v.shelf=freeShelf();const i=list.findIndex(x=>x.id===v.id);if(i>=0)list[i]=v;else k==='books'?list.push(v):list.unshift(v);
+if(k==='books'&&v.st==='done'&&!wasDone)v.shelf??=freeShelf();const i=list.findIndex(x=>x.id===v.id);if(i>=0)list[i]=v;else k==='books'?list.push(v):list.unshift(v);
 const n=pay(k,v);save();world(k);if(k==='books'&&!it)$('#wscreen').scrollTop=0;if(n)party(n)},'main'),wbtn('Отмена',closeW)));
 if(it)box.append(wrow(wbtn('Удалить',()=>{if(!confirm('Удалить «'+it.title+'»?'))return;M()[k]=M()[k].filter(x=>x.id!==it.id);PHOTOS[k].forEach(([key])=>it[key]&&delPhoto(it[key]).catch(()=>{}));save();world(k)})))}
 
