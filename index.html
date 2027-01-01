@@ -383,7 +383,7 @@ div.ghost.task{box-shadow:0 8px 20px #0005;border:2px solid #7a4a35;transform:ro
 @media (prefers-reduced-motion:reduce){#scene *{animation:none!important}}
 .mnav{margin-bottom:6px}.mnav>button:disabled,.casenav button:disabled{opacity:.3}.mtitle{text-align:center;line-height:1.25}.mtitle b,.mtitle small{display:block}.mtitle small{font-size:11px;color:var(--mute)}
 #cal .day.today{border-color:transparent;font-weight:900;color:#b0295a;text-decoration:underline;text-underline-offset:3px}#cal .day.pred{border:2px dashed #c4303f}#cal .day.sel{box-shadow:0 0 0 3px var(--ink);transform:scale(1.06)}
-#plan{margin:4px 0 12px}.phase{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border:3px solid var(--leaf);border-radius:18px;margin-top:8px;font-size:14px;font-weight:700}.phase b{font-size:24px}.phase.on{border-color:var(--rose);background:#fff0b8}#plan>button{margin-top:10px}
+#plan{margin:4px 0 12px}#wake .set{font-weight:800;font-size:16px;margin:12px 0 4px}.phase{width:100%;background:var(--milk);box-shadow:none;color:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border:3px solid var(--leaf);border-radius:18px;margin-top:8px;font-size:14px;font-weight:700}.phase b{font-size:24px}.phase.on{border-color:var(--rose);background:#fff0b8}#plan>button{margin-top:10px}
 .nowbox{max-width:480px;margin:0 auto 12px;background:#fff9f0;border:3px solid #7a4a35;border-radius:24px;padding:12px;color:#4a2b22}.nowbox h3{margin:0 0 8px}
 .nowrow{display:flex;gap:12px;width:100%;align-items:center;text-align:left;background:none;border:0;box-shadow:none;padding:6px 0;color:#4a2b22}.nowrow>i{flex:none;width:46px;height:66px;border-radius:6px;background-size:cover;background-position:center}.nowrow>span{flex:1;min-width:0}.nowrow b,.nowrow small{display:block;overflow-wrap:anywhere}
 .pbar{display:block;height:10px;border-radius:9px;background:#f0dccb;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:#5a8f4a;border-radius:9px}
@@ -438,8 +438,7 @@ div.ghost.task{box-shadow:0 8px 20px #0005;border:2px solid #7a4a35;transform:ro
 <div class="card"><h2>История</h2><div id="mlist"></div></div></section>
 
 <section class="page" id="sleep">
-<div class="card center"><div class="tabs" id="cyc"><button data-c="5">5 циклов · 7,5 ч</button><button data-c="6">6 циклов · 9 ч</button></div><button id="start">Старт</button><div id="plan"></div><div id="wake"></div>
-<div id="alarmbtns"><div class="row"><button class="s" id="again">Поставить ещё раз</button></div><div class="row"><button class="p" id="recalc">Рассчитать заново</button><button class="s" id="off">Убрать будильник</button></div></div></div>
+<div class="card center"><div class="tabs" id="cyc"><button data-c="6">6 циклов · 9 ч</button><button data-c="5">5 циклов · 7,5 ч</button></div><button id="start">Старт</button><div id="wake"></div><div id="plan"></div></div>
 <div class="card"><h2>Сон из часов</h2><p class="small">Ночь можно просто вписать руками в «Графике сна» ниже. Подтягивать из часов нужно только если хочется автоматически.</p>
 <details><summary>Автоматически из часов</summary>
 <div class="row"><button class="s" data-watch="get">1. Получить</button><button class="p" data-watch="put">2. Вставить</button></div>
@@ -1061,21 +1060,19 @@ function alarm(t){if(!S.alarmCmd)return toast(`Поставь будильник
 function dropPlan(){const al=S.alarm;if(al?.key){if(al.prev)S.sleep[al.key]=al.prev;else delete S.sleep[al.key]}S.alarm=null}
 function startSleep(){if(S.alarm&&S.alarm.at>Date.now())dropPlan();
 const n=new Date(),w=new Date(+n+(15+S.cycles*90)*6e4),k=iso(w),prev=S.sleep[k]||null;S.sleep[k]={b:hm(n),w:hm(w)};S.alarm={at:+w,t:hm(w),key:k,prev,c:S.cycles};save();sleep();celebrate();alarm(hm(w))}
-$('#start').onclick=()=>{if(S.alarm&&S.alarm.at>Date.now())return toast('Будильник уже рассчитан. Нажми «Рассчитать заново»');startSleep()};
-$('#recalc').onclick=startSleep;
-$('#off').onclick=()=>{dropPlan();save();sleep();toast('Убрала. Выключи будильник и в «Часах»')};
-$$('#cyc button').forEach(b=>b.onclick=()=>{S.cycles=+b.dataset.c;save();sleep();if(S.alarm&&S.alarm.at>Date.now())toast('Нажми «Рассчитать заново»')});
-$('#again').onclick=()=>{if(S.alarm&&S.alarm.at>Date.now())alarm(S.alarm.t);else toast('Сначала нажми «Старт»')};
+$('#start').onclick=startSleep;
+$$('#cyc button').forEach(b=>b.onclick=()=>{S.cycles=+b.dataset.c;save();sleep()});
 function fillNight(k){const n=S.sleep[k]||{b:'23:00',w:'07:00'};$('#sd').value=k;$('#sb').value=n.b;$('#sw').value=n.w}
 let allPhases=false;
-function sleepPlan(){const on=S.alarm&&S.alarm.at>Date.now(),box=$('#plan');box.replaceChildren();if(on)return;const n=new Date();
-const row=c=>{const r=mk('div','phase'+(c===S.cycles?' on':''));r.append(mk('span','',{textContent:`${c} ${c===1?'цикл':c<5?'цикла':'циклов'} · ${String(c*1.5).replace('.',',')} ч сна`}),mk('b','',{textContent:hm(new Date(+n+(15+c*90)*6e4))}));return r};
-box.append(mk('p','small',{textContent:'Если лечь сейчас, вставать примерно в:'}),row(5),row(6));if(allPhases)box.append(row(4),row(3),row(2),row(1),mk('p','small',{textContent:'1–4 цикла это короткий сон, только на крайний случай.'}));
-box.append(evBtn('s',allPhases?'Скрыть другие фазы':'Другие фазы',()=>{allPhases=!allPhases;sleepPlan()}))}
+function sleepPlan(){const box=$('#plan'),n=new Date();box.replaceChildren();
+const row=c=>{const r=mk('button','phase'+(c===S.cycles?' on':''),{type:'button'});r.setAttribute('aria-pressed',c===S.cycles);r.append(mk('span','',{textContent:`${c} ${c===1?'цикл':c<5?'цикла':'циклов'} · ${String(c*1.5).replace('.',',')} ч сна`}),mk('b','',{textContent:hm(new Date(+n+(15+c*90)*6e4))}));r.onclick=()=>{S.cycles=c;save();sleep()};return r};
+box.append(mk('p','small',{textContent:'Если лечь сейчас, вставать в такое время. Нажми на нужную фазу, потом «Старт».'}),row(6),row(5));
+if(allPhases||S.cycles<5)box.append(row(4),row(3),row(2),row(1));
+if(S.cycles>=5)box.append(evBtn('s',allPhases?'Скрыть другие фазы':'Другие фазы',()=>{allPhases=!allPhases;sleepPlan()}))}
 $('#acmd').onchange=e=>{S.alarmCmd=e.target.checked;save();sleep()};
-function sleep(){const on=S.alarm&&S.alarm.at>Date.now();sleepPlan();$('#acmd').checked=!!S.alarmCmd;$('#again').parentNode.hidden=!S.alarmCmd;
-$('#wake').innerHTML=on?`<div class="small">Будильник на</div><div class="big">${S.alarm.t}</div><div class="small">${(S.alarm.c||5)*1.5} часов сна: ${S.alarm.c||5} циклов по ~90 минут + 15 минут на засыпание</div>`:'<div class="small">Нажми, когда ложишься: я подберу время подъёма по циклам сна.</div>';
-$('#alarmbtns').style.display=on?'':'none';$$('#cyc button').forEach(b=>b.classList.toggle('on',+b.dataset.c===S.cycles));
+function sleep(){const on=S.alarm&&S.alarm.at>Date.now();sleepPlan();$('#acmd').checked=!!S.alarmCmd;
+$('#wake').replaceChildren();if(on)$('#wake').append(mk('p','set',{textContent:`${S.alarmCmd?'Будильник поставлен':'Подъём'} на ${S.alarm.t}`}));
+$$('#cyc button').forEach(b=>b.classList.toggle('on',+b.dataset.c===S.cycles));
 /* шкала с 18:00 до 14:00 */
 let s='<svg class="chart" viewBox="0 0 320 190">';const y=m=>10+Math.min(((m-1080+1440)%1440)/1200,1)*155;
 for(const h of[20,0,4,8,12])s+=`<line x1="30" x2="320" y1="${y(h*60)}" y2="${y(h*60)}" stroke="#f3dce4"/><text x="0" y="${y(h*60)+3}">${pad(h)}:00</text>`;
