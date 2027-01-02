@@ -264,13 +264,14 @@ details{margin-top:12px;font-size:13px;color:var(--mute)}summary{font-weight:800
 @keyframes bookin{from{transform:rotateX(-6deg) rotateY(-55deg) translateY(16px)}}
 .bface{position:absolute;backface-visibility:hidden;background:var(--c) center/cover}
 .bfront,.bback{inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:800 15px var(--body);padding:10px;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 3px #0008;border-radius:2px 7px 7px 2px}
-.bfront{transform:translateZ(15px);box-shadow:inset 7px 0 6px -4px #0005,inset 9px 0 2px -7px #fff9}
-.bback{transform:rotateY(180deg) translateZ(15px);border-radius:7px 2px 2px 7px}
-.bspine{width:30px;height:206px;left:54px;transform:rotateY(-90deg) translateZ(69px);box-shadow:inset 6px 0 8px #0004,inset -5px 0 7px #fff3}
-.bpages{width:28px;height:198px;left:55px;top:4px;transform:rotateY(90deg) translateZ(66px);background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e4d5bd 2px 3px)}
-.btop{width:134px;height:28px;top:89px;transform:rotateX(90deg) translateZ(99px);background:repeating-linear-gradient(#fffaf0 0 2px,#e4d5bd 2px 3px)}
+.bfront{transform:translateZ(calc(var(--d,30px)/2));box-shadow:inset 7px 0 6px -4px #0005,inset 9px 0 2px -7px #fff9}
+.bback{transform:rotateY(180deg) translateZ(calc(var(--d,30px)/2));border-radius:7px 2px 2px 7px}
+.bspine{width:var(--d,30px);height:206px;left:calc(69px - var(--d,30px)/2);transform:rotateY(-90deg) translateZ(69px);box-shadow:inset 6px 0 8px #0004,inset -5px 0 7px #fff3}
+.bpages{width:calc(var(--d,30px) - 2px);height:198px;left:calc(70px - var(--d,30px)/2);top:4px;transform:rotateY(90deg) translateZ(66px);background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e4d5bd 2px 3px)}
+.btop{width:134px;height:calc(var(--d,30px) - 2px);top:calc(104px - var(--d,30px)/2);transform:rotateX(90deg) translateZ(99px);background:repeating-linear-gradient(#fffaf0 0 2px,#e4d5bd 2px 3px)}
+.spine.ph{background-size:100% 100%!important}.bspine.ph{background-size:100% 100%}
 .nowrow i{background-size:cover!important;background-position:center!important}
-.spine.reading:before{content:"";position:absolute;left:11px;right:auto;top:0;width:12px;height:26px;background:#e0455a;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:1}
+.spine.reading:before{content:"";position:absolute;left:calc(50% - 6px);right:auto;top:0;width:12px;height:26px;background:#e0455a;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);z-index:1}
 .rate{display:flex;justify-content:center;gap:2px}.rate button{background:none!important;border:0!important;box-shadow:none!important;font-size:30px;padding:0 4px;color:#d9c2ae!important}.rate button.on{color:#f0a91b!important}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
 .item{background:#fff;border:3px solid #ecd6c2;border-radius:20px;padding:8px;text-align:center;font:800 12.5px var(--body);box-shadow:none}
@@ -1481,7 +1482,7 @@ function pet(){const h=$('#hearts');for(let i=0;i<4;i++){const x=115+i*26;h.inse
 function wallBg(el){const id=lookId('wall'),svg=`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'>${wallArt(id).replace(/^<pattern[^>]*>|<\/pattern>$/g,'')}</svg>`;el.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
 
 const CAP=8;
-function spine(b){const e=mk('button','spine');e.dataset.id=b.id;e.setAttribute('aria-label',b.title);if(b.st==='now')e.classList.add('reading');const h=104+[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%26;e.style.height=h+'px';e.style.backgroundColor=colorOf(b.id);e.append(mk('span','',{textContent:b.title}));photoBg(e,b.spine);e.onclick=()=>openBook(b);return e}
+function spine(b){const e=mk('button','spine');e.dataset.id=b.id;e.setAttribute('aria-label',b.title);if(b.st==='now')e.classList.add('reading');const h=104+[...b.id].reduce((a,c)=>a+c.charCodeAt(0),0)%26;e.style.height=h+'px';e.style.backgroundColor=colorOf(b.id);e.append(mk('span','',{textContent:b.title}));photoBg(e,b.spine);spineSize(b.spine,r=>{e.style.height='132px';e.style.width=clampPx(132*r,22,34)+'px'});e.onclick=()=>openBook(b);return e}
 let casePage=0;
 const pageText=b=>b.pages?`стр. ${b.page||0} из ${b.pages} · ${Math.round(Math.min((b.page||0)/b.pages,1)*100)}%`:b.page?`стр. ${b.page}`:'отметь страницу';
 const bar=(a,b)=>{const e=mk('em','pbar'),f=mk('i');f.style.width=(b?Math.min((a||0)/b,1)*100:0)+'%';e.append(f);return e};
@@ -1526,12 +1527,15 @@ function closeW(){$$('.wsheet').forEach(x=>x.remove())}
 function sheet(){closeW();const s=mk('div','wsheet'),b=mk('div');s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.append(b);$('#world').append(s);return b}
 const wbtn=(text,fn,cls='')=>mk('button',cls,{type:'button',textContent:text,onclick:fn});
 const wrow=(...b)=>{const r=mk('div','wrow');r.append(...b);return r};
+/* корешок берёт толщину из своего фото и виден целиком */
+function spineSize(id,use){if(id)getPhoto(id).then(v=>{if(!v)return;const i=new Image();i.onload=()=>use(i.width/i.height);i.src=v}).catch(()=>{})}
+const clampPx=(v,a,b)=>Math.round(Math.max(a,Math.min(b,v)));
 function turnable(area,el){let a=28,x=null;const set=()=>el.style.setProperty('--ry',a+'deg');set();
 area.onpointerdown=e=>{x=e.clientX;el.style.animation='none';el.classList.add('drag');area.setPointerCapture(e.pointerId)};
 area.onpointermove=e=>{if(x!==null){a+=(e.clientX-x)*.9;x=e.clientX;set()}};
 area.onpointerup=area.onpointercancel=()=>{x=null;el.classList.remove('drag')}}
 function openBook(b){const box=sheet(),d=mk('div','book3d');d.style.setProperty('--c',colorOf(b.id));
-const bb=mk('div','bbox'),front=mk('div','bface bfront',{textContent:b.title}),back=mk('div','bface bback'),side=mk('div','bface bspine');photoBg(front,b.cover);photoBg(back,b.back);photoBg(side,b.spine);
+const bb=mk('div','bbox'),front=mk('div','bface bfront',{textContent:b.title}),back=mk('div','bface bback'),side=mk('div','bface bspine');photoBg(front,b.cover);photoBg(back,b.back);photoBg(side,b.spine);spineSize(b.spine,r=>bb.style.setProperty('--d',clampPx(206*r,20,36)+'px'));
 bb.append(front,back,side,mk('div','bface bpages'),mk('div','bface btop'));d.append(bb);turnable(d,bb);
 box.append(d,mk('h2','',{textContent:b.title,style:'text-align:center'}),mk('p','',{textContent:b.author||'',style:'text-align:center;font-weight:700'}));
 d.after(mk('p','small',{textContent:'Проведи по книге, чтобы повернуть',style:'text-align:center;margin:0 0 8px;font-size:12px'}));
